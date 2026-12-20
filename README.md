@@ -998,3 +998,29 @@ cargo test --features test-mocks
 # Build release
 cargo build --release
 ```
+
+
+## Authentication
+
+agtx API uses bearer tokens (JWT).
+
+### Obtain a token
+```bash
+curl -X POST https://agtx.example.com/api/auth/login \
+  -d '{"email":"you@example.com","password":"xxx"}'
+# → {"accessToken":"...","refreshToken":"..."}
+```
+
+### Use a token
+```bash
+curl -H 'Authorization: Bearer $TOKEN' https://agtx.example.com/api/v1/items
+```
+
+### Token Lifecycle
+| Token | TTL | Refreshable |
+|-------|-----|-------------|
+| Access | 15 min | No |
+| Refresh | 7 days | Yes (rotating) |
+
+### Scopes
+`read:items`, `write:items`, `admin:users`, `admin:system`
