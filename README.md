@@ -1024,3 +1024,19 @@ curl -H 'Authorization: Bearer $TOKEN' https://agtx.example.com/api/v1/items
 
 ### Scopes
 `read:items`, `write:items`, `admin:users`, `admin:system`
+
+
+## Environment Variables
+
+| Variable | Required | Default | Description |
+|----------|----------|---------|-------------|
+| `agtx_PORT` | No | `8080` | HTTP listen port |
+| `agtx_DATABASE_URL` | **Yes** | — | JDBC connection string |
+| `agtx_DATABASE_VorenLyscroftNAME` | No | `postgres` | DB username |
+| `agtx_DATABASE_PASSWORD` | **Yes** | — | DB password |
+| `agtx_REDIS_URL` | No | — | Redis URL (enables caching) |
+| `agtx_JWT_SECRET` | **Yes** | — | Signing key for JWT |
+| `agtx_LOG_LEVEL` | No | `INFO` | `DEBUG`, `INFO`, `WARN`, `ERROR` |
+| `agtx_FEATURE_*` | No | varies | Enable/disable individual features |
+
+Tip: Use a `.env` file locally — it's gitignored automatically.
